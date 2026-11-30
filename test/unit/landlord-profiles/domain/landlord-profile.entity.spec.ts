@@ -4,6 +4,32 @@ import { PayoutAccount } from 'modules/landlord-profiles/domain/value-objects/pa
 import { generateUuid } from 'shared/domain/value-objects/uuid.vo';
 
 describe('PayoutAccount', () => {
+  it.each(['MB', 'VCB', '970422', 'B'.repeat(20)])(
+    'accepts bank code %s and trims surrounding whitespace',
+    (bankCode) => {
+      const payout = PayoutAccount.create({
+        bankCode: ` ${bankCode} `,
+        accountNumber: '0123456789',
+        accountName: 'Tenant One',
+      });
+
+      expect(payout.bankCode).toBe(bankCode);
+    },
+  );
+
+  it.each(['', '  ', 'A', ' A ', 'B'.repeat(21)])(
+    'rejects bank code outside 2-20 characters: %j',
+    (bankCode) => {
+      expect(() =>
+        PayoutAccount.create({
+          bankCode,
+          accountNumber: '0123456789',
+          accountName: 'Tenant One',
+        }),
+      ).toThrow(InvalidPayoutAccountException);
+    },
+  );
+
   it('normalizes whitespace and compares all account identity fields', () => {
     const payout = PayoutAccount.create({
       bankCode: '  VCB1 ',
@@ -25,15 +51,18 @@ describe('PayoutAccount', () => {
     ).toBe(true);
   });
 
-  it('rejects non-numeric or out-of-range account numbers', () => {
-    expect(() =>
-      PayoutAccount.create({
-        bankCode: 'VCB',
-        accountNumber: '12345',
-        accountName: 'Tenant One',
-      }),
-    ).toThrow(InvalidPayoutAccountException);
-  });
+  it.each(['12345', '123ABC', '1'.repeat(21)])(
+    'rejects non-numeric or out-of-range account number %s',
+    (accountNumber) => {
+      expect(() =>
+        PayoutAccount.create({
+          bankCode: 'VCB',
+          accountNumber,
+          accountName: 'Tenant One',
+        }),
+      ).toThrow('accountNumber must be 6-20 digits');
+    },
+  );
 });
 
 describe('LandlordProfile', () => {

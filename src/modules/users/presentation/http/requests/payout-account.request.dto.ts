@@ -6,14 +6,14 @@ import { IsRequired } from 'shared/presentation/validators/is-required.decorator
 import { UserValidationMessageConstant } from '../constants/user-validation-message.constant';
 
 export class PayoutAccountRequestDto {
-  @ApiProperty({ example: '970422', minLength: 4, maxLength: 20 })
+  @ApiProperty({ example: 'MB', minLength: 2, maxLength: 20 })
   @IsRequired(UserValidationMessageConstant.BANK_CODE.REQUIRED)
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString({
     message: UserValidationMessageConstant.BANK_CODE.MUST_BE_STRING,
   })
   @IsNotEmpty({ message: UserValidationMessageConstant.BANK_CODE.NOT_EMPTY })
-  @Length(4, 20, {
+  @Length(2, 20, {
     message: UserValidationMessageConstant.BANK_CODE.INVALID_LENGTH,
   })
   bankCode: string;
