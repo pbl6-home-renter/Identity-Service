@@ -3,6 +3,10 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { LandlordProfilesModule } from 'modules/landlord-profiles/landlord-profiles.module';
 import { OutboxModule } from 'modules/outbox/outbox.module';
+import { UserContactsController } from './presentation/http/controllers/user-contacts.controller';
+import { UserContactsListQueryHandler } from './application/queries/user-contacts-list/user-contacts-list.query.handler';
+import { UserContactsQueryService } from './infrastructure/services/user-contacts-query.service';
+import { ChatContactRelationsAdapter } from './infrastructure/services/chat-contact-relations.adapter';
 import { UserEntity } from './infrastructure/persistence/user.typeorm-entity';
 import { UserRepository } from './infrastructure/persistence/user.repository';
 import { UserQueryService } from './infrastructure/services/user-query.service';
@@ -39,6 +43,7 @@ const commandHandlers = [
 ];
 
 const queryHandlers = [
+  UserContactsListQueryHandler,
   UserActiveAdminIdsInternalQueryHandler,
   UserLockPeriodGetInternalQueryHandler,
   UserGetMeQueryHandler,
@@ -60,10 +65,19 @@ const queryHandlers = [
     UserController,
     // Must precede UserAdminController: `users/directory` vs `users/:userId`.
     UserDirectoryController,
+    UserContactsController,
     UserAdminController,
     UserInternalController,
   ],
   providers: [
+    {
+      provide: USERS_DI_TOKEN.CONTACT_RELATIONS,
+      useClass: ChatContactRelationsAdapter,
+    },
+    {
+      provide: USERS_DI_TOKEN.CONTACTS_QUERY,
+      useClass: UserContactsQueryService,
+    },
     {
       provide: USERS_DI_TOKEN.LOCK_PERIOD_QUERY,
       useExisting: USERS_DI_TOKEN.REPOSITORY,
