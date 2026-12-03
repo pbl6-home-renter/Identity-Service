@@ -1,14 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
+
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
 import { OffsetPageQuery } from 'shared/application/pagination/offset-page-query';
 import { PaginatedResult } from 'shared/application/pagination/paginated-result';
 import { TypeOrmPaginator } from 'shared/infrastructure/database/pagination/typeorm.paginator';
-import { LandlordProfileMapper } from 'modules/landlord-profiles/infrastructure/persistence/mappers/landlord-profile.mapper';
-import { User } from '../../domain/entities/user';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { UserStatus } from 'shared/domain/enums/user-status.enum';
+
+import { User } from '../../domain/entities/user';
 import {
   IUserQueryService,
   UserCountByRoleAndStatus,
@@ -17,6 +18,7 @@ import {
 import { UserDirectoryEntryModel } from '../../application/queries/models/user-directory-entry.model';
 import { GetMeUserModel } from '../../application/queries/models/get-me-user.model';
 import { GetUsersAdminFilterModel } from '../../application/queries/models/get-users-admin-filter.model';
+
 import { UserEntity } from '../persistence/user.typeorm-entity';
 import { UserMapper } from '../persistence/mappers/user.mapper';
 import {
@@ -63,12 +65,6 @@ export class UserQueryService implements IUserQueryService {
   async findByUserId(id: Uuid): Promise<GetMeUserModel | null> {
     const raw = await this.repository
       .createQueryBuilder('user')
-      .leftJoinAndSelect(
-        'user.landlordProfile',
-        'landlordProfile',
-        'landlordProfile.is_deleted = :profileIsDeleted',
-        { profileIsDeleted: false },
-      )
       .where('user.id = :id', { id })
       .andWhere('user.is_deleted = :isDeleted', { isDeleted: false })
       .getOne();
@@ -79,9 +75,6 @@ export class UserQueryService implements IUserQueryService {
 
     return {
       user: UserMapper.toDomain(raw),
-      landlordProfile: raw.landlordProfile
-        ? LandlordProfileMapper.toDomain(raw.landlordProfile)
-        : null,
     };
   }
 

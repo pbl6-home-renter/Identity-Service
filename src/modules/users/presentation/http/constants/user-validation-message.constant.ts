@@ -20,26 +20,6 @@ export class UserValidationMessageConstant {
   static readonly LOCK_REASON_NOT_EMPTY = 'LOCK_REASON_NOT_EMPTY';
   static readonly LOCK_REASON_INVALID_LENGTH = 'LOCK_REASON_INVALID_LENGTH';
 
-  static readonly PAYOUT_ACCOUNT_MUST_BE_OBJECT =
-    'PAYOUT_ACCOUNT_MUST_BE_OBJECT';
-
-  static readonly BANK_CODE_REQUIRED = 'BANK_CODE_REQUIRED';
-  static readonly BANK_CODE_MUST_BE_STRING = 'BANK_CODE_MUST_BE_STRING';
-  static readonly BANK_CODE_NOT_EMPTY = 'BANK_CODE_NOT_EMPTY';
-  static readonly BANK_CODE_INVALID_LENGTH = 'BANK_CODE_INVALID_LENGTH';
-
-  static readonly ACCOUNT_NUMBER_REQUIRED = 'ACCOUNT_NUMBER_REQUIRED';
-  static readonly ACCOUNT_NUMBER_MUST_BE_STRING =
-    'ACCOUNT_NUMBER_MUST_BE_STRING';
-  static readonly ACCOUNT_NUMBER_NOT_EMPTY = 'ACCOUNT_NUMBER_NOT_EMPTY';
-  static readonly ACCOUNT_NUMBER_INVALID_LENGTH =
-    'ACCOUNT_NUMBER_INVALID_LENGTH';
-
-  static readonly ACCOUNT_NAME_REQUIRED = 'ACCOUNT_NAME_REQUIRED';
-  static readonly ACCOUNT_NAME_MUST_BE_STRING = 'ACCOUNT_NAME_MUST_BE_STRING';
-  static readonly ACCOUNT_NAME_NOT_EMPTY = 'ACCOUNT_NAME_NOT_EMPTY';
-  static readonly ACCOUNT_NAME_INVALID_LENGTH = 'ACCOUNT_NAME_INVALID_LENGTH';
-
   static readonly CURRENT_PASSWORD_REQUIRED = 'CURRENT_PASSWORD_REQUIRED';
   static readonly CURRENT_PASSWORD_MUST_BE_STRING =
     'CURRENT_PASSWORD_MUST_BE_STRING';
@@ -85,31 +65,6 @@ export class UserValidationMessageConstant {
     MUST_BE_STRING: UserValidationMessageConstant.LOCK_REASON_MUST_BE_STRING,
     NOT_EMPTY: UserValidationMessageConstant.LOCK_REASON_NOT_EMPTY,
     INVALID_LENGTH: UserValidationMessageConstant.LOCK_REASON_INVALID_LENGTH,
-  } as const;
-
-  static readonly PAYOUT_ACCOUNT = {
-    MUST_BE_OBJECT: UserValidationMessageConstant.PAYOUT_ACCOUNT_MUST_BE_OBJECT,
-  } as const;
-
-  static readonly BANK_CODE = {
-    REQUIRED: UserValidationMessageConstant.BANK_CODE_REQUIRED,
-    MUST_BE_STRING: UserValidationMessageConstant.BANK_CODE_MUST_BE_STRING,
-    NOT_EMPTY: UserValidationMessageConstant.BANK_CODE_NOT_EMPTY,
-    INVALID_LENGTH: UserValidationMessageConstant.BANK_CODE_INVALID_LENGTH,
-  } as const;
-
-  static readonly ACCOUNT_NUMBER = {
-    REQUIRED: UserValidationMessageConstant.ACCOUNT_NUMBER_REQUIRED,
-    MUST_BE_STRING: UserValidationMessageConstant.ACCOUNT_NUMBER_MUST_BE_STRING,
-    NOT_EMPTY: UserValidationMessageConstant.ACCOUNT_NUMBER_NOT_EMPTY,
-    INVALID_LENGTH: UserValidationMessageConstant.ACCOUNT_NUMBER_INVALID_LENGTH,
-  } as const;
-
-  static readonly ACCOUNT_NAME = {
-    REQUIRED: UserValidationMessageConstant.ACCOUNT_NAME_REQUIRED,
-    MUST_BE_STRING: UserValidationMessageConstant.ACCOUNT_NAME_MUST_BE_STRING,
-    NOT_EMPTY: UserValidationMessageConstant.ACCOUNT_NAME_NOT_EMPTY,
-    INVALID_LENGTH: UserValidationMessageConstant.ACCOUNT_NAME_INVALID_LENGTH,
   } as const;
 
   static readonly CURRENT_PASSWORD = {

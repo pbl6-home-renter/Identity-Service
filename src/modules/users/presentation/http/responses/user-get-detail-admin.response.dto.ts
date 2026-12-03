@@ -1,8 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
+
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { UserStatus } from 'shared/domain/enums/user-status.enum';
-import { PayoutAccountResponseDto } from './payout-account.response.dto';
+
 import { UserDetailResult } from '../../../application/results/user-detail.result';
 
 export class UserGetDetailAdminResponseDto {
@@ -36,9 +37,6 @@ export class UserGetDetailAdminResponseDto {
     nullable: true,
   })
   lockedAt: Date | null;
-
-  @ApiProperty({ type: PayoutAccountResponseDto, nullable: true })
-  payoutAccount: PayoutAccountResponseDto | null;
 
   @ApiProperty({
     type: Number,
@@ -77,9 +75,6 @@ export class UserGetDetailAdminResponseDto {
     dto.status = result.user.status;
     dto.lockReason = result.user.lockReason ?? null;
     dto.lockedAt = result.user.lockedAt ?? null;
-    dto.payoutAccount = result.payoutAccount
-      ? PayoutAccountResponseDto.fromDomain(result.payoutAccount)
-      : null;
     dto.buildingCount = result.buildingCount;
     dto.activeContractCount = result.activeContractCount;
     dto.avatarUrl = avatarUrl;

@@ -14,6 +14,7 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+
 import { AuthenticatedUser } from 'shared/application/auth/authenticated-user';
 import {
   AllowLocked,
@@ -23,6 +24,7 @@ import { CurrentUser } from 'shared/presentation/decorators/auth/current-user.de
 import { ResponseCode } from 'shared/presentation/decorators/response-code.decorator';
 import { ApiSuccessResponse } from 'shared/presentation/decorators/api-success-response.decorator';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
+
 import { UserChangePasswordCommand } from '../../../application/commands/user-change-password/user-change-password.command';
 import { UserUpdateMeCommand } from '../../../application/commands/user-update-me/user-update-me.command';
 import { UserGetMeQuery } from '../../../application/queries/user-get-me/user-get-me.query';
@@ -31,6 +33,7 @@ import { UserChangePasswordRequestDto } from '../requests/user-change-password.r
 import { UserUpdateMeRequestDto } from '../requests/user-update-me.request.dto';
 import { UserGetMeResponseDto } from '../responses/user-get-me.response.dto';
 import { UserUpdateMeResponseDto } from '../responses/user-update-me.response.dto';
+
 @ApiTags('User')
 @ApiBearerAuth()
 @Controller()
@@ -63,7 +66,7 @@ export class UserController {
   @ApiResponse({ status: 409, description: 'DUPLICATE_PHONE' })
   @ApiResponse({
     status: 422,
-    description: 'USER_UPDATE_PAYOUT_NOT_ALLOWED or VALIDATION_FAILED',
+    description: 'VALIDATION_FAILED (including removed payoutAccount field)',
   })
   @HttpCode(HttpStatus.OK)
   @ResponseCode(UserResponseCodeConstant.CURRENT_USER_PROFILE_UPDATED)

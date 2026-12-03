@@ -1,11 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
+
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
-import { PayoutAccount } from 'modules/landlord-profiles/domain/value-objects/payout-account.vo';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { UserStatus } from 'shared/domain/enums/user-status.enum';
+
 import { User } from '../../../domain/entities/user';
 import { CurrentUserProfileResult } from '../../../application/results/current-user-profile.result';
-import { PayoutAccountResponseDto } from './payout-account.response.dto';
 
 export class UserGetMeResponseDto {
   @ApiProperty({
@@ -42,13 +42,7 @@ export class UserGetMeResponseDto {
   @ApiProperty({ type: String, format: 'uri', nullable: true })
   avatarUrl: string | null;
 
-  @ApiProperty({ type: PayoutAccountResponseDto, nullable: true })
-  payoutAccount: PayoutAccountResponseDto | null;
-
-  static create(
-    user: User,
-    payoutAccount: PayoutAccount | null,
-  ): UserGetMeResponseDto {
+  static create(user: User): UserGetMeResponseDto {
     const dto = new UserGetMeResponseDto();
     dto.id = user.id;
     dto.name = user.name;
@@ -59,17 +53,11 @@ export class UserGetMeResponseDto {
     dto.lockReason = user.lockReason ?? null;
     dto.lockedAt = user.lockedAt ?? null;
     dto.avatarUrl = null;
-    dto.payoutAccount = payoutAccount
-      ? PayoutAccountResponseDto.fromDomain(payoutAccount)
-      : null;
     return dto;
   }
 
   static fromResult(result: CurrentUserProfileResult): UserGetMeResponseDto {
-    const response = UserGetMeResponseDto.create(
-      result.user,
-      result.payoutAccount,
-    );
+    const response = UserGetMeResponseDto.create(result.user);
     response.avatarUrl = result.avatarUrl;
     return response;
   }

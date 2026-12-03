@@ -1,13 +1,12 @@
 import { Inject } from '@nestjs/common';
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { LandlordProfile } from 'modules/landlord-profiles/domain/entities/landlord-profile';
-import { PayoutAccount } from 'modules/landlord-profiles/domain/value-objects/payout-account.vo';
+
 import {
   PeerServiceRequestException,
   PeerServiceUnavailableException,
 } from 'shared/application/http/peer-service.exception';
-import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
+
 import { UserNotFoundException } from '../../../domain/exceptions/user-not-found.exception';
 import { USERS_DI_TOKEN } from '../../../users.di-token';
 import { UserDetailResult } from '../../results/user-detail.result';
@@ -36,17 +35,12 @@ export class UserGetDetailAdminQueryHandler implements IQueryHandler<
       throw new UserNotFoundException();
     }
 
-    const { user, landlordProfile } = record;
-    const payoutAccount =
-      user.role === UserRole.LANDLORD
-        ? this.toPayoutAccount(landlordProfile)
-        : null;
+    const { user } = record;
 
     const stats = await this.findTenancyStats(user.id);
 
     return UserDetailResult.create(
       user,
-      payoutAccount,
       stats?.buildingCount ?? null,
       stats?.activeContractCount ?? null,
     );
@@ -66,11 +60,5 @@ export class UserGetDetailAdminQueryHandler implements IQueryHandler<
       }
       throw error;
     }
-  }
-
-  private toPayoutAccount(
-    profile: LandlordProfile | null,
-  ): PayoutAccount | null {
-    return profile?.payoutAccount ?? null;
   }
 }
