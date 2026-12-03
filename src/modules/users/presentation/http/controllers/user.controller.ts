@@ -14,7 +14,6 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
-
 import { AuthenticatedUser } from 'shared/application/auth/authenticated-user';
 import {
   AllowLocked,
@@ -24,7 +23,6 @@ import { CurrentUser } from 'shared/presentation/decorators/auth/current-user.de
 import { ResponseCode } from 'shared/presentation/decorators/response-code.decorator';
 import { ApiSuccessResponse } from 'shared/presentation/decorators/api-success-response.decorator';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
-
 import { UserChangePasswordCommand } from '../../../application/commands/user-change-password/user-change-password.command';
 import { UserUpdateMeCommand } from '../../../application/commands/user-update-me/user-update-me.command';
 import { UserGetMeQuery } from '../../../application/queries/user-get-me/user-get-me.query';

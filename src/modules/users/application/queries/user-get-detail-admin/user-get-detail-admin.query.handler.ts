@@ -1,12 +1,10 @@
 import { Inject } from '@nestjs/common';
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-
 import {
   PeerServiceRequestException,
   PeerServiceUnavailableException,
 } from 'shared/application/http/peer-service.exception';
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
-
 import { UserNotFoundException } from '../../../domain/exceptions/user-not-found.exception';
 import { USERS_DI_TOKEN } from '../../../users.di-token';
 import { UserDetailResult } from '../../results/user-detail.result';

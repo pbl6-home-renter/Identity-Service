@@ -13,7 +13,7 @@ export class ServiceConstants {
 
   static readonly TITLE = 'Identity Service API';
 
-  static readonly DESCRIPTION = 'Auth, users and landlord profiles';
+  static readonly DESCRIPTION = 'Auth and users';
 
   /** Used when neither `DATABASE_URL` nor `DB_DATABASE` is set. */
   static readonly DEFAULT_DATABASE_NAME = 'identity_db';
