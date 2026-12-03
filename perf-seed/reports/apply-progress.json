@@ -1,0 +1,412 @@
+{
+  "service": "identity",
+  "mode": "apply",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "apiBase": "http://3.26.114.197/api/v1",
+  "databaseFingerprint": "b69ed827bae0feed1b234b95a9db26a16159c2e9defd5b1f8b99393eaecf5ba1",
+  "startedAt": "2026-12-03T05:08:08.981Z",
+  "status": "RUNNING",
+  "tables": {
+    "users": {
+      "expected": 115,
+      "totalBefore": 41,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 115,
+      "inserted": 115,
+      "conflictingIds": []
+    },
+    "landlord_profiles": {
+      "expected": 15,
+      "totalBefore": 0,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 15,
+      "inserted": 15,
+      "conflictingIds": []
+    }
+  },
+  "planValidation": {
+    "valid": true,
+    "counts": {
+      "users": 115,
+      "landlord_profiles": 15,
+      "tenant_user_projections": 100,
+      "buildings": 300,
+      "rooms": 1500,
+      "contracts": 120,
+      "contract_members": 120,
+      "roommate_profiles": 100,
+      "meter_readings": 750,
+      "conversations": 215,
+      "conversation_members": 515,
+      "messages": 21500,
+      "notifications": 5000,
+      "issue_reports": 300
+    },
+    "tableDigests": {
+      "users": "c8fe49062832455a7e835862aba201481ae3a498ca77cfcca005f802f469aa0c",
+      "landlord_profiles": "c67a8bfe90590c55dcc339d968b7751da4f0fa4f60439d84ce2f9de74a62398c",
+      "tenant_user_projections": "9960eaeebee0bb72dff4948aee0292a4a2fa732d2055aa9d8584c7e70f6a8914",
+      "buildings": "034b7364f2c7b07232988e3aefb2b784d4ae0201277955bdb41af6c22c8d5391",
+      "rooms": "34d7061cebe58e57f5f8a442c6d51ab92d50f2c48a7b3254f13ba3ccbb422d1a",
+      "contracts": "fdc13340fa067bb1cde614f961057c27cc2bcd4e7c7c6b05cee212a9c77d84a6",
+      "contract_members": "d49db88220e36d23d70ba0cfc5e4d48d31339d05b2e91db2103d69f97a1d958b",
+      "roommate_profiles": "5e078eaf16c1f22b89d0e9843f1c31a42712ce1f4a02d56fb0f7436408da88c0",
+      "meter_readings": "7705a267e97bee7cbe9adfe933d1df129b2d0bb760d14e82826ad0fc84f8a184",
+      "conversations": "09a800e68f05ea5a0a63301b31f0343b6b56791b8e9e5934a8563b76400bf2a2",
+      "conversation_members": "1b28d5f299318380d90e3ed14af3224cbe57657d6812ac9302bc3bddd56d777d",
+      "messages": "eb64e8259f4b1afb254a1c36bab6464c1f89de8590bd42a0627fb798a0cb470b",
+      "notifications": "db7d469c14b5f0c410850e7428c7f726423b1b20c5fcf83ce876965889d968c5",
+      "issue_reports": "8b3b644cd90a8d4d9376f7d91def4b654b169376d7da92055d3fd6c426c99f9c"
+    },
+    "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+    "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574"
+  },
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+  "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574",
+  "monitoringWaiver": {
+    "scope": "queue-and-ram-only",
+    "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+    "authorizedBy": "user",
+    "authorizedAt": "2026-12-03T05:05:55.000Z",
+    "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+  },
+  "schema": {
+    "columns": [
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "user_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "bank_code",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "account_number",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "landlord_profiles",
+        "column_name": "account_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 254
+      },
+      {
+        "table_name": "users",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "phone",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 12
+      },
+      {
+        "table_name": "users",
+        "column_name": "email",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 254
+      },
+      {
+        "table_name": "users",
+        "column_name": "password",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 255
+      },
+      {
+        "table_name": "users",
+        "column_name": "name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 254
+      },
+      {
+        "table_name": "users",
+        "column_name": "role",
+        "data_type": "USER-DEFINED",
+        "udt_name": "users_role_enum",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "status",
+        "data_type": "USER-DEFINED",
+        "udt_name": "users_status_enum",
+        "is_nullable": "NO",
+        "column_default": "'active'::users_status_enum",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "lock_reason",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 500
+      },
+      {
+        "table_name": "users",
+        "column_name": "locked_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      }
+    ],
+    "constraints": [
+      {
+        "table_name": "landlord_profiles",
+        "conname": "FK_fc736077162f3ea608be1cddf1d",
+        "contype": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+      },
+      {
+        "table_name": "landlord_profiles",
+        "conname": "PK_4df6a787a0c29560589a4afe9eb",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "users",
+        "conname": "PK_a3ffb1c0c8416b9fc6f907b7433",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "users",
+        "conname": "UQ_97672ac88f789774dd47f7c8be3",
+        "contype": "u",
+        "definition": "UNIQUE (email)"
+      },
+      {
+        "table_name": "users",
+        "conname": "UQ_a000cca60bcf04454e727699490",
+        "contype": "u",
+        "definition": "UNIQUE (phone)"
+      },
+      {
+        "table_name": "landlord_profiles",
+        "conname": "UQ_fc736077162f3ea608be1cddf1d",
+        "contype": "u",
+        "definition": "UNIQUE (user_id)"
+      }
+    ],
+    "indexes": [
+      {
+        "tablename": "landlord_profiles",
+        "indexname": "PK_4df6a787a0c29560589a4afe9eb",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_4df6a787a0c29560589a4afe9eb\" ON public.landlord_profiles USING btree (id)"
+      },
+      {
+        "tablename": "landlord_profiles",
+        "indexname": "UQ_fc736077162f3ea608be1cddf1d",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_fc736077162f3ea608be1cddf1d\" ON public.landlord_profiles USING btree (user_id)"
+      },
+      {
+        "tablename": "users",
+        "indexname": "PK_a3ffb1c0c8416b9fc6f907b7433",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_a3ffb1c0c8416b9fc6f907b7433\" ON public.users USING btree (id)"
+      },
+      {
+        "tablename": "users",
+        "indexname": "UQ_a000cca60bcf04454e727699490",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_a000cca60bcf04454e727699490\" ON public.users USING btree (phone)"
+      },
+      {
+        "tablename": "users",
+        "indexname": "UQ_97672ac88f789774dd47f7c8be3",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_97672ac88f789774dd47f7c8be3\" ON public.users USING btree (email)"
+      }
+    ],
+    "migrations": [
+      {
+        "id": 1,
+        "name": "CreateIdentityTables1791689170875",
+        "timestamp": "1791689170875"
+      },
+      {
+        "id": 2,
+        "name": "CreatePasswordResetTokens1791986400000",
+        "timestamp": "1791986400000"
+      },
+      {
+        "id": 3,
+        "name": "CreateOutboxAndInboxTables1760500000000",
+        "timestamp": "1760500000000"
+      },
+      {
+        "id": 4,
+        "name": "AddOutboxSequence1760600000000",
+        "timestamp": "1760600000000"
+      },
+      {
+        "id": 5,
+        "name": "AddRefreshTokenFamily1792500000000",
+        "timestamp": "1792500000000"
+      },
+      {
+        "id": 6,
+        "name": "CreateMediaTable1793203840514",
+        "timestamp": "1793203840514"
+      },
+      {
+        "id": 7,
+        "name": "AddConversationMediaEnums1794022220011",
+        "timestamp": "1794022220011"
+      },
+      {
+        "id": 8,
+        "name": "AddEmailVerification1794500000000",
+        "timestamp": "1794500000000"
+      },
+      {
+        "id": 9,
+        "name": "AddChatVideoContentTypes1794576187545",
+        "timestamp": "1794576187545"
+      },
+      {
+        "id": 10,
+        "name": "AddUserLockPeriods1794718540241",
+        "timestamp": "1794718540241"
+      },
+      {
+        "id": 11,
+        "name": "CreateAuditLogsTable1795426800901",
+        "timestamp": "1795426800901"
+      },
+      {
+        "id": 12,
+        "name": "UpgradeAuditLogsForUserActions1795440754831",
+        "timestamp": "1795440754831"
+      },
+      {
+        "id": 13,
+        "name": "CreateModerationTables1795700000000",
+        "timestamp": "1795700000000"
+      }
+    ],
+    "triggers": [],
+    "rules": [],
+    "entityHooksDisabled": true,
+    "subscribersDisabled": true
+  },
+  "r1": {
+    "seedOutbox": 0
+  },
+  "sqlPreflight": "PASS",
+  "monitoring": {
+    "ready": false,
+    "queues": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    },
+    "memory": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    }
+  },
+  "seedStartedAt": "2026-12-03T05:08:14.550Z"
+}

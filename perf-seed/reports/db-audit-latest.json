@@ -1,0 +1,57 @@
+{
+  "service": "identity",
+  "mode": "read-only-db-audit",
+  "startedAt": "2026-12-03T12:57:52.473Z",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+  "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574",
+  "tables": {
+    "users": {
+      "expected": 115,
+      "actual": 115,
+      "totalIncludingOldData": 156,
+      "matched": 115,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": false,
+      "pass": true
+    },
+    "landlord_profiles": {
+      "expected": 15,
+      "actual": 15,
+      "totalIncludingOldData": 15,
+      "matched": 15,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    }
+  },
+  "breakdowns": {
+    "accounts": [
+      {
+        "role": "landlord",
+        "status": "active",
+        "count": 15
+      },
+      {
+        "role": "tenant",
+        "status": "active",
+        "count": 100
+      }
+    ]
+  },
+  "databaseWrites": 0,
+  "status": "SQL_AUDIT_PASS",
+  "passwordStorage": {
+    "accounts": 115,
+    "sharedHash": true,
+    "validBcryptCost10": true,
+    "loginVerified": false,
+    "reason": "Common plaintext password is unavailable; no password reset or login attempted"
+  },
+  "finishedAt": "2026-12-03T12:57:54.052Z"
+}
