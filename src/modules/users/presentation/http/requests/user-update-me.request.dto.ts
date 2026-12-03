@@ -1,9 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import { IsNotEmpty, IsString, Length, Matches } from 'class-validator';
-
 import { IsRequired } from 'shared/presentation/validators/is-required.decorator';
-
 import { UserUpdateMeInput } from '../../../application/commands/user-update-me/user-update-me.command';
 import { UserValidationMessageConstant } from '../constants/user-validation-message.constant';
 import { IsPhoneNumber } from '../validators/is-phone-number.decorator';

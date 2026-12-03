@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { LandlordProfilesModule } from 'modules/landlord-profiles/landlord-profiles.module';
 import { OutboxModule } from 'modules/outbox/outbox.module';
 import { UserContactsController } from './presentation/http/controllers/user-contacts.controller';
 import { UserContactsListQueryHandler } from './application/queries/user-contacts-list/user-contacts-list.query.handler';
@@ -58,7 +57,6 @@ const queryHandlers = [
   imports: [
     CqrsModule,
     TypeOrmModule.forFeature([UserEntity, UserLockPeriodTypeormEntity]),
-    LandlordProfilesModule,
     OutboxModule,
   ],
   controllers: [

@@ -1,11 +1,9 @@
 import { Inject } from '@nestjs/common';
 import { IQueryHandler, QueryBus, QueryHandler } from '@nestjs/cqrs';
-
 import { MediaOwnerLookupQuery } from 'modules/media/application/queries/media-owner-lookup/media-owner-lookup.query';
 import { MediaLookupInternalResult } from 'modules/media/application/queries/media-lookup-internal/media-lookup-internal.query.handler';
 import { MediaOwnerType } from 'modules/media/domain/enums/media-owner-type.enum';
 import { MediaPurpose } from 'modules/media/domain/enums/media-purpose.enum';
-
 import { UserNotFoundException } from '../../../domain/exceptions/user-not-found.exception';
 import { USERS_DI_TOKEN } from '../../../users.di-token';
 import { CurrentUserProfileResult } from '../../results/current-user-profile.result';

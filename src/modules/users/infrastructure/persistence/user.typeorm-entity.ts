@@ -1,8 +1,7 @@
-import { Column, Entity, OneToMany, OneToOne } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
 import { AbstractEntity } from 'shared/infrastructure/database/abstract.typeorm-entity';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { UserStatus } from 'shared/domain/enums/user-status.enum';
-import { LandlordProfileEntity } from 'modules/landlord-profiles/infrastructure/persistence/landlord-profile.typeorm-entity';
 import { RefreshTokenEntity } from 'modules/auth/infrastructure/persistence/refresh-token.typeorm-entity';
 
 @Entity('users')
@@ -60,12 +59,6 @@ export class UserEntity extends AbstractEntity {
     name: 'locked_at',
   })
   lockedAt?: Date | null;
-
-  @OneToOne(
-    () => LandlordProfileEntity,
-    (landlordProfile) => landlordProfile.user,
-  )
-  landlordProfile?: LandlordProfileEntity | null;
 
   @OneToMany(() => RefreshTokenEntity, (refreshToken) => refreshToken.user)
   refreshTokens?: RefreshTokenEntity[];

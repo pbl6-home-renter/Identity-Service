@@ -1,7 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
-
 import { CurrentUserProfileResult } from '../../../application/results/current-user-profile.result';
 
 export class UserUpdateMeResponseDto {

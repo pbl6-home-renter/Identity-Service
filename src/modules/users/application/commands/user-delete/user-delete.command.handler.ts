@@ -12,8 +12,6 @@ import { OUTBOX_DI_TOKEN } from 'modules/outbox/outbox.di-token';
 import { OutboxRepository } from 'modules/outbox/domain/repositories/outbox.repository';
 import { OutboxMessage } from 'modules/outbox/domain/entities/outbox-message.entity';
 import { Audited } from 'modules/audit/application/audited.decorator';
-import { LANDLORD_PROFILES_DI_TOKEN } from 'modules/landlord-profiles/landlord-profiles.di-token';
-import { ILandlordProfileRepository } from 'modules/landlord-profiles/domain/repositories/landlord-profile.repository.interface';
 import { IUserRepository } from '../../../domain/repositories/user.repository.interface';
 import { UserDeleteCannotSelfException } from '../../../domain/exceptions/user-delete-cannot-self.exception';
 import { UserDeleteHasActiveContractException } from '../../../domain/exceptions/user-delete-has-active-contract.exception';
@@ -30,8 +28,6 @@ export class UserDeleteCommandHandler implements ICommandHandler<
   constructor(
     @Inject(USERS_DI_TOKEN.REPOSITORY)
     private readonly userRepository: IUserRepository,
-    @Inject(LANDLORD_PROFILES_DI_TOKEN.REPOSITORY)
-    private readonly landlordProfileRepository: ILandlordProfileRepository,
     @Inject(UNIT_OF_WORK_DI_TOKEN)
     private readonly unitOfWork: IUnitOfWork,
     @Inject(OUTBOX_DI_TOKEN.REPOSITORY)
@@ -66,8 +62,6 @@ export class UserDeleteCommandHandler implements ICommandHandler<
     const events = user.pullDomainEvents();
     await this.unitOfWork.run(async (context) => {
       await this.userRepository.save(user, context);
-
-      await this.landlordProfileRepository.softDeleteByUserId(user.id, context);
 
       await this.outboxRepository.append(
         events.map((event) => OutboxMessage.fromDomainEvent(event)),

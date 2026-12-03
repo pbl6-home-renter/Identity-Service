@@ -23,7 +23,6 @@ import { AuditLogDetail } from 'modules/audit/application/queries/models/audit-l
 import { AUDIT_LOG_ACTIONS } from 'modules/audit/application/queries/models/audit-log-action';
 import { AUDIT_LOG_ENTITY_TYPES } from 'modules/audit/application/queries/models/audit-log-entity-type';
 import { UserEntity } from 'modules/users/infrastructure/persistence/user.typeorm-entity';
-import { LandlordProfileEntity } from 'modules/landlord-profiles/infrastructure/persistence/landlord-profile.typeorm-entity';
 import { RefreshTokenEntity } from 'modules/auth/infrastructure/persistence/refresh-token.typeorm-entity';
 import { UNIT_OF_WORK_DI_TOKEN } from 'shared/application/di-tokens';
 import { ApiConfigService } from 'shared/infrastructure/config/api-config.service';
@@ -141,12 +140,7 @@ before(async () => {
   source = new DataSource({
     type: 'postgres',
     url: databaseUrl,
-    entities: [
-      AuditLogTypeormEntity,
-      UserEntity,
-      LandlordProfileEntity,
-      RefreshTokenEntity,
-    ],
+    entities: [AuditLogTypeormEntity, UserEntity, RefreshTokenEntity],
     namingStrategy: new SnakeNamingStrategy(),
     synchronize: false,
   });

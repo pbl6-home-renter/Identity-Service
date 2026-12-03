@@ -1,9 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { UserStatus } from 'shared/domain/enums/user-status.enum';
-
 import { User } from '../../../domain/entities/user';
 import { CurrentUserProfileResult } from '../../../application/results/current-user-profile.result';
 

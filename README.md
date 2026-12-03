@@ -215,7 +215,6 @@ Identity-Service/
     └── modules/
         ├── auth/               # Đăng ký, đăng nhập, refresh/logout, reset mật khẩu, JWKS
         ├── users/              # Hồ sơ cá nhân (/me), quản trị user, lookup nội bộ, admin seeder
-        ├── landlord-profiles/  # Aggregate hồ sơ chủ trọ (payout account) — không có controller riêng
         ├── media/              # Presigned upload lên Cloudflare R2
         ├── outbox/, inbox/     # Transactional outbox / consumer dedup
         └── health/
@@ -340,7 +339,6 @@ Các sự kiện được ghi vào bảng outbox trong cùng transaction với t
 | `user.unlocked` | Admin mở khóa tài khoản |
 | `user.deleted` | Admin xóa mềm tài khoản |
 | `email.send_requested` | Yêu cầu gửi email đã render; Identity phát cho email xác minh và email reset mật khẩu |
-| `landlord.payout_account_updated` | Chủ trọ cập nhật tài khoản nhận tiền qua `PATCH /me` |
 
 Tenancy nhận `user.registered`, `user.updated`, `user.deleted` qua queue `tenancy.identity-lifecycle`. Registered/updated gửi `userId`, `role`, `phone` đã chuẩn hóa và `status` để cập nhật projection; deleted dùng `userId` để bỏ mapping tra cứu, giữ liên kết ContractMember đã có.
 
@@ -354,6 +352,8 @@ Workflow [`deploy.yml`](.github/workflows/deploy.yml) chạy khi push lên `main
 2. SSH vào EC2 **internal**, `git pull` repo [`infra`](https://github.com/pbl6-home-renter/infra) rồi chạy `DEPLOY_STACK=internal bash ./scripts/deploy.sh identity`. Bước này tự bỏ qua nếu thiếu `EC2_HOST` / `EC2_SSH_KEY`.
 
 Khi container khởi động, `start.sh` chạy `migration:run:prod` rồi `node dist/main.js`.
+
+P14-04e removes Identity payout storage permanently. See [deployment and rollback notes](docs/p14-04e-deployment.md) before applying this migration.
 
 Workflow [`db-keepalive.yml`](.github/workflows/db-keepalive.yml) chạy hằng ngày (cron `17 3 * * *`) để Supabase không bị pause; có thể chạy thủ công với `dry_run` để chỉ kiểm tra kết nối.
 
@@ -380,7 +380,7 @@ Workflow [`db-keepalive.yml`](.github/workflows/db-keepalive.yml) chạy hằng 
 | Repo | Vai trò |
 |---|---|
 | [`api-gateway`](https://github.com/pbl6-home-renter/api-gateway) | Reverse proxy: định tuyến theo prefix, xác thực JWT/JWKS, rate limit |
-| [**`Identity-Service`**](https://github.com/pbl6-home-renter/Identity-Service) | Xác thực, người dùng, hồ sơ chủ trọ; phát hành JWT RS256 |
+| [**`Identity-Service`**](https://github.com/pbl6-home-renter/Identity-Service) | Xác thực, người dùng; phát hành JWT RS256 |
 | [`Tenancy-Service`](https://github.com/pbl6-home-renter/Tenancy-Service) | Tòa nhà, phòng, đơn vị hành chính |
 | [`boilerplate`](https://github.com/pbl6-home-renter/boilerplate) | Template NestJS mà mọi backend service được fork từ |
 | [`be`](https://github.com/pbl6-home-renter/be) | Hợp đồng OpenAPI 3.0 chuẩn (canonical) |

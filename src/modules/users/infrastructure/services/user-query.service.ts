@@ -1,14 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
-
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
 import { OffsetPageQuery } from 'shared/application/pagination/offset-page-query';
 import { PaginatedResult } from 'shared/application/pagination/paginated-result';
 import { TypeOrmPaginator } from 'shared/infrastructure/database/pagination/typeorm.paginator';
 import { UserRole } from 'shared/domain/enums/user-role.enum';
 import { UserStatus } from 'shared/domain/enums/user-status.enum';
-
 import { User } from '../../domain/entities/user';
 import {
   IUserQueryService,
@@ -18,7 +16,6 @@ import {
 import { UserDirectoryEntryModel } from '../../application/queries/models/user-directory-entry.model';
 import { GetMeUserModel } from '../../application/queries/models/get-me-user.model';
 import { GetUsersAdminFilterModel } from '../../application/queries/models/get-users-admin-filter.model';
-
 import { UserEntity } from '../persistence/user.typeorm-entity';
 import { UserMapper } from '../persistence/mappers/user.mapper';
 import {
