@@ -23,6 +23,12 @@ export class MediaLookupInternalResponseDto {
   })
   url: string;
 
+  @ApiProperty({ type: String, format: 'date-time' })
+  createdAt: Date;
+
+  @ApiProperty({ type: String, format: 'date-time' })
+  updatedAt: Date;
+
   static fromResult(
     result: MediaLookupInternalResult,
   ): MediaLookupInternalResponseDto {
@@ -33,6 +39,8 @@ export class MediaLookupInternalResponseDto {
     dto.purpose = result.purpose;
     dto.status = result.status;
     dto.url = result.url;
+    dto.createdAt = result.createdAt;
+    dto.updatedAt = result.updatedAt;
     return dto;
   }
 }
