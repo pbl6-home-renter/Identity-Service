@@ -15,6 +15,8 @@ export interface MediaLookupInternalResult {
   purpose: string;
   status: string;
   url: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 @QueryHandler(MediaLookupInternalQuery)
@@ -44,6 +46,8 @@ export class MediaLookupInternalQueryHandler implements IQueryHandler<
       url: item.isPublic
         ? this.storage.publicUrl(item)
         : mediaResourcePath(item.id),
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
     }));
   }
 }

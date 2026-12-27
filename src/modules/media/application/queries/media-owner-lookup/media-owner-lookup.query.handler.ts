@@ -41,6 +41,8 @@ export class MediaOwnerLookupQueryHandler implements IQueryHandler<
         url: item.isPublic
           ? this.storage.publicUrl(item)
           : mediaResourcePath(item.id),
+        createdAt: item.createdAt,
+        updatedAt: item.updatedAt,
       }));
   }
 }
